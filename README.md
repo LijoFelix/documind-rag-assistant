@@ -1,154 +1,166 @@
-# DocuMind — PDF & Document RAG Assistant
+# 📚 DocuMind – AI-Powered Document RAG Assistant
 
-A beginner-friendly Retrieval-Augmented Generation (RAG) application. It reads your documents, splits them into overlapping chunks, creates local embeddings, stores them in ChromaDB, retrieves relevant passages for a question, and asks Gemini to answer using those passages only.
+An AI-powered document question-answering system built using **Retrieval-Augmented Generation (RAG)**. DocuMind allows users to upload documents and ask questions, generating context-aware answers based on the uploaded content.
 
-## Features
+## 🚀 Features
 
-- Upload PDF, TXT, and Markdown documents.
-- Extract PDF text with page references.
-- Split text into 700-word chunks with 120-word overlap.
-- Create embeddings with `sentence-transformers/all-MiniLM-L6-v2`.
-- Store and search vectors in a persistent local ChromaDB collection.
-- Display retrieved chunks before generation so retrieval can be inspected.
-- Generate grounded answers with Gemini.
-- Includes sample documents and a document-only test question.
+- 📄 Upload PDF, TXT, and Markdown documents.
+- ✂️ Automatic text extraction and chunking.
+- 🧠 Generate text embeddings using Sentence Transformers.
+- 🗄️ Store and manage vector embeddings using ChromaDB.
+- 🔍 Semantic search to retrieve relevant document content.
+- 🤖 Generate AI-powered answers using Google Gemini.
+- 📌 Display retrieved context and source references.
+- 🔒 Local document indexing and storage.
 
-## Architecture
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Streamlit | User interface |
+| Sentence Transformers | Text embeddings |
+| ChromaDB | Vector database |
+| Google Gemini API | AI answer generation |
+| PyPDF | PDF text extraction |
+
+## 🏗️ System Architecture
 
 ```text
-PDF / TXT / Markdown
-        |
-        v
- Text extraction
-        |
-        v
- Chunking (700 words, 120 overlap)
-        |
-        v
- Sentence Transformers embeddings
-        |
-        v
- ChromaDB (local vector database)
-        |
- User question
-        |
-        v
- Question embedding -> top-k retrieval
-        |
-        v
- Retrieved chunks + question
-        |
-        v
- Gemini LLM
-        |
-        v
- Grounded answer with source references
+          User
+           |
+           v
+     Upload Documents
+           |
+           v
+      Text Extraction
+           |
+           v
+       Text Chunking
+           |
+           v
+   Sentence Transformers
+           |
+           v
+       ChromaDB
+           |
+           v
+      User Question
+           |
+           v
+      Semantic Search
+           |
+           v
+   Relevant Context Retrieval
+           |
+           v
+       Gemini API
+           |
+           v
+    Contextual Answer
 ```
 
-## Requirements
+## ⚙️ Installation and Setup
 
-- Python 3.10 or newer
-- Internet connection for first-time package/model downloads and Gemini calls
-- Gemini API key for answer generation (retrieval works without it)
+### 1. Clone the repository
 
-## Run locally (Windows)
+```bash
+git clone https://github.com/LijoFelix/documind-rag-assistant.git
+cd documind-rag-assistant
+```
 
-1. Download or clone this repository.
-2. Open the project folder in VS Code.
-3. Open the terminal and create a virtual environment:
+### 2. Create a virtual environment
 
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   ```
+```bash
+python -m venv .venv
+```
 
-4. Install dependencies:
+Activate it on Windows:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```powershell
+.venv\Scripts\activate
+```
 
-5. Copy `.env.example` to `.env` and add your Gemini API key:
+### 3. Install dependencies
 
-   ```env
-   GEMINI_API_KEY=your_real_key
-   GEMINI_MODEL=gemini-2.5-flash
-   ```
+```bash
+pip install -r requirements.txt
+```
 
-   Get a key from [Google AI Studio](https://aistudio.google.com/app/apikey). Never commit `.env` or publish your API key.
+### 4. Configure Gemini API
 
-6. Start the application:
+Copy `.env.example` to `.env` and add your Gemini API key:
 
-   ```bash
-   streamlit run app.py
-   ```
+```env
+GEMINI_API_KEY=your_api_key_here
+GEMINI_MODEL=your_available_gemini_model
+```
 
-7. Open the local URL shown in the terminal (usually `http://localhost:8501`).
+Get an API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
-## First test
+Keep your `.env` file private. Never upload API keys to GitHub.
 
-1. Open **Upload & index**.
-2. Upload every file in `sample_docs/`.
-3. Click **Index documents** and wait for the chunk count.
-4. Open **Ask questions** and ask:
+### 5. Run the application
 
-   > What is the internal pilot code name and the exact weekly review day stated in the sample operations brief?
+```bash
+streamlit run app.py
+```
 
-5. Inspect the retrieved chunks. The answer should state **ORBIT-17** and **Thursday**, citing `operations_brief.md`.
-6. Try asking something not covered by the documents. The app's prompt instructs Gemini to say it cannot find the information.
+Open the local URL displayed in your terminal.
 
-## With RAG vs. without RAG
+## 🧪 Sample Testing
 
-Use this exact test for your milestone demonstration:
+The project includes sample documents in the `sample_docs/` folder.
 
-**Question:** What is the internal pilot code name and the exact weekly review day stated in the sample operations brief?
+**Sample Question:**
 
-| Test | Expected result |
-|---|---|
-| Plain LLM, no document or retrieval | Cannot reliably know these project-specific values |
-| This RAG app, with sample documents indexed | ORBIT-17; Thursday, grounded in `operations_brief.md` |
+What is the internal pilot code name and the exact weekly review day stated in the sample operations brief?
 
-**Important:** Run both tests yourself and paste your actual outputs/screenshots here before submission. The table describes the expected outcome; it is not a claim that the tests have already been executed.
+**Expected Answer:**
+- Pilot Code Name: ORBIT-17
+- Weekly Review Day: Thursday
 
-## Project structure
+## 📂 Project Structure
 
 ```text
-document-rag-assistant/
+documind-rag-assistant/
+│
 ├── app.py
 ├── requirements.txt
+├── README.md
 ├── .env.example
 ├── .gitignore
-├── README.md
+│
 └── sample_docs/
-    ├── rag_fundamentals.md
+    ├── operations_brief.md
     ├── python_data_workflows.md
-    ├── vector_search_guide.md
-    └── operations_brief.md
+    ├── rag_fundamentals.md
+    └── vector_search_guide.md
 ```
 
-## How retrieval works
+## 🎯 Project Objective
 
-- The same embedding model converts document chunks and the user's question into vectors.
-- ChromaDB compares the question vector with stored vectors using cosine distance.
-- The app retrieves the closest `top_k` chunks (default 4).
-- The retrieved text is placed in the Gemini prompt as context.
-- The prompt tells Gemini to answer only from that context and identify source chunks.
+The objective of DocuMind is to demonstrate how Retrieval-Augmented Generation can make document-based information retrieval more accurate and useful by combining semantic search with large language models.
 
-A smaller distance generally means a closer vector match; it is a similarity signal, not proof that a passage answers the question. Always inspect the retrieved passages.
+## 🔮 Future Enhancements
 
-## Limitations and improvements
+- Support for multiple document formats.
+- Conversation history and follow-up questions.
+- Improved document filtering and retrieval.
+- User authentication.
+- Cloud deployment.
+- Advanced RAG evaluation.
 
-- Current chunking is word-based for clarity; production systems should consider token-aware or heading-aware chunking.
-- PDF extraction works best with text-based PDFs. Scanned PDFs need OCR.
-- The sample app uses one local Chroma collection. For multiple users, add document ownership and access controls.
-- Similarity retrieval can miss relevant passages. Consider metadata filters, hybrid keyword/vector search, reranking, and retrieval evaluation.
-- The model may still make mistakes. Keep the source context visible and verify important answers.
-- For large or sensitive documents, review the data handling terms of the LLM provider before sending retrieved text.
+## 👨‍💻 Developer
 
-## Tech stack
+**Lijo Felix**
 
-Python · Streamlit · ChromaDB · Sentence Transformers · PyPDF · Gemini API
+- GitHub: [@LijoFelix](https://github.com/LijoFelix)
+- Portfolio: [My Portfolio](https://lijofelix.github.io/my-portfolio/)
+- LinkedIn: [Connect with me](https://linkedin.com/in/lijofelix/)
 
-## AI usage declaration
+---
 
-This project uses AI assistance for development. Before submitting, review the code, run the project, and make sure you can explain the document ingestion, chunking, embeddings, vector storage, retrieval, and grounded generation steps. Select the declaration that truthfully matches your work.
+⭐ If you find this project useful, consider giving it a star!
+
+**Built with Python, RAG, and Generative AI.**
